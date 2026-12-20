@@ -62,10 +62,21 @@ public sealed record Evidence
 
     public string Key()
     {
-        if (Id.Length > 0) return Wire.Hash($"{Origin}|{Kind}|{Id}");
+        if (Id.Length > 0 && Origin != "feed") return Wire.Hash($"{Origin}|{Kind}|{Id}");
+        // A notification ID may be re-used for several people interacting with one item.
+        if (Id.Length > 0 && ActorId.Length > 0 && Time.Epoch.HasValue)
+            return Wire.Hash($"{Origin}|{Kind}|{Id}|{ActorId}|{Time.Epoch}|{PostId}");
         return Wire.Hash(JsonSerializer.Serialize(new
         {
-            Origin, Kind, PostId, ActorId, Actor, Content, Action, Time.Epoch,
+            Origin,
+            Id,
+            Kind,
+            PostId,
+            ActorId,
+            Actor,
+            Content,
+            Action,
+            Time.Epoch,
             raw = Time.Epoch is null ? Time.Raw : null,
             photos = Images.Select(PhotoLink.Fingerprint).Order().ToArray()
         }, Wire.Json));

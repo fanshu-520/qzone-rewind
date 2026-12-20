@@ -111,7 +111,11 @@ public sealed class Reconstruction
         foreach (var combined in bundles)
         {
             var lead = combined.FirstOrDefault(x => x.Clean != "") ?? combined[0];
-            if (lead.Clean == "" && lead.Item.PostId.Length == 0) { orphaned.AddRange(combined); continue; }
+            if (TextRules.CaptionOnly(lead.Clean) && lead.Item.PostId.Length == 0)
+            {
+                Emit("fragment", lead, combined);
+                continue;
+            }
             if (!lead.Detached && lead.Quote.Tag == "alias" && lead.Item.PostId.Length == 0)
             {
                 var candidates = byText[lead.Quote.Text].Where(post => Plausible(post[0], combined)).ToList();
@@ -138,6 +142,8 @@ public sealed class Reconstruction
         long span = next.Epoch.Value - head.Epoch.Value;
         long gap = next.Epoch.Value - prev.Epoch!.Value;
         bool shared = next.Resources.Overlaps(head.Resources) || next.Resources.Overlaps(prev.Resources);
+        if (TextRules.CaptionOnly(head.Clean))
+            return shared && span <= 45 * Day && next.Resources.SetEquals(head.Resources);
         if (span > 365 * Day || gap > 180 * Day) return false;
         if (shared) return true;
         if (head.Resources.Count > 0 && next.Resources.Count > 0 && !shared &&
@@ -209,6 +215,7 @@ public sealed class Reconstruction
         };
         if (lead.Item.Missing) reason += " 原存档带有删除标记，未在线核实。";
         string join = visible.Count <= 1 ? "" : board ? "同一发送者、同分钟、同文的跨来源副本"
+            : type == "fragment" ? "同一图片资源的相近互动，不能据此确定原帖数量"
             : visible.All(r => r.Item.PostId.Length > 0) ? "原帖编号一致"
             : original ? "曾用昵称、文字和发帖附近的互动吻合，关联可能有误"
             : "相同摘录，时间接近或有共同照片，可能来自同一条说说";
@@ -218,7 +225,7 @@ public sealed class Reconstruction
             ? lead.Clean : lead.Quote.Text;
         _cards.Add(new Card(id, type, time.Item.Time.Display, time.Item.Time.Accuracy, latest,
             title, body, attribution, reason, join, proof, photoIds, _library.Profile.Reviews.GetValueOrDefault(id)));
-        if (type is "clue" or "post" && group.Count > 1) _folded += group.Count - 1;
+        if (type is "clue" or "post" or "fragment" && group.Count > 1) _folded += group.Count - 1;
     }
 
     private Book Finish()

@@ -59,8 +59,12 @@ try
     var missing = book.Rows.Where(r => r.Date == "").GroupBy(r => r.Source).ToDictionary(g => g.Key, g => g.Count());
     Console.WriteLine(JsonSerializer.Serialize(new
     {
-        input = data.Items.Count, book.Stats, clues = spread, earliestClue = dates.Min(),
-        undated = missing, unlinked = book.Rows.Count - book.Cards.SelectMany(c => c.Evidence).Distinct().Count()
+        input = data.Items.Count,
+        book.Stats,
+        clues = spread,
+        earliestClue = dates.Min(),
+        undated = missing,
+        unlinked = book.Rows.Count - book.Cards.SelectMany(c => c.Evidence).Distinct().Count()
     }, Wire.Json));
     return 0;
 }

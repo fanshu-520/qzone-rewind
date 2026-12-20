@@ -21,7 +21,10 @@ public static class Capture
     public static readonly string[] Channels = ["posts", "feed", "board"];
     public static string Label(string channel) => channel switch
     {
-        "posts" => "原帖", "feed" => "历史互动", "board" => "留言板", _ => "未知"
+        "posts" => "原帖",
+        "feed" => "历史互动",
+        "board" => "留言板",
+        _ => "未知"
     };
 
     public static async Task RunAsync(Vault vault, IPageSource source, string[] selected,
@@ -57,7 +60,7 @@ public static class Capture
                     throw new ArchiveException("本页数据异常。已保留先前的记录。");
                 int rows = page.Items.Count;
                 int total = page.Total >= 0 ? page.Total : pos.Total;
-                if (rows == 0 && (page.More == true || pos.Offset < total && page.More != false))
+                if (rows == 0 && (page.More == true || pos.Offset < total))
                     throw new ArchiveException("服务返回空页，但仍提示有更多记录。已暂停，可稍后继续。");
                 if (rows == 0 && total < 0 && page.More is null)
                     throw new ArchiveException("无法确认是否已经到底，保留当前进度。");

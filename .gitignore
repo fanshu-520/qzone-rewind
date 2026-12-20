@@ -29,6 +29,8 @@ node_modules/
 *.json
 !**/packages.lock.json
 !global.json
+!/package.json
+!/package-lock.json
 *.jsonl
 *.csv
 *.har

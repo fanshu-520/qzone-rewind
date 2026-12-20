@@ -3,12 +3,14 @@
     <OutputType>WinExe</OutputType>
     <AssemblyName>QzoneRewind</AssemblyName>
     <RootNamespace>Rewind.Desktop</RootNamespace>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <PlatformTarget>x64</PlatformTarget>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Rewind.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="Rewind.WindowsTests" />
     <ProjectReference Include="../Rewind.Core/Rewind.Core.csproj" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3537.50" />
     <EmbeddedResource Include="Transport/*.js" LogicalName="Rewind.Transport.%(Filename)%(Extension)" />

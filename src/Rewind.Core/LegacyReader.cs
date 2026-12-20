@@ -94,10 +94,14 @@ public static class LegacyReader
                     .Select(e => e.GetString());
                 items.Add(new Evidence
                 {
-                    Origin = origin, Kind = kind, Id = id,
+                    Origin = origin,
+                    Kind = kind,
+                    Id = id,
                     PostId = kind == Kind.Post ? id : "",
-                    ActorId = row.Value("senderQQ"), Actor = row.Value("senderName"),
-                    Content = row.Value("content"), Images = PhotoLink.Accept(urls),
+                    ActorId = row.Value("senderQQ"),
+                    Actor = row.Value("senderName"),
+                    Content = row.Value("content"),
+                    Images = PhotoLink.Accept(urls),
                     Time = Calendar.Read(row.Value("timestamp"), row.Value("timeText"), capture),
                     Missing = row.Flag("isDeleted")
                 });
@@ -116,8 +120,12 @@ public static class LegacyReader
                 {
                     var kind = a.Value("type") switch
                     {
-                        "1" => Kind.Forward, "2" => Kind.Like, "3" => Kind.Comment,
-                        "4" => Kind.Board, "7" => Kind.Visit, _ => Kind.Other
+                        "1" => Kind.Forward,
+                        "2" => Kind.Like,
+                        "3" => Kind.Comment,
+                        "4" => Kind.Board,
+                        "7" => Kind.Visit,
+                        _ => Kind.Other
                     };
                     Add(a, "activities", kind, "receiverQQ");
                 }

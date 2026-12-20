@@ -31,8 +31,13 @@ public static partial class TextRules
     [GeneratedRegex(@"\s+")]
     private static partial Regex Spaces();
 
-    [GeneratedRegex(@"(?:^|\s)转(?:发|自|播)|(?:\|\||//)[^：\n]{0,45}：|转发说说|转发了")]
+    [GeneratedRegex(@"(?:^|\s)转(?:发|自|播|了.{0,3}条.{0,2}息)|(?:\|\||//)[^：\n]{0,45}：|转发说说|转发了")]
     private static partial Regex Repost();
+
+    [GeneratedRegex(@"^(?:.{1,40}\s+)?发表了?说说$|^.{1,40}\s+：$")]
+    private static partial Regex SystemCaption();
+
+    internal static bool CaptionOnly(string clean) => clean == "" || SystemCaption().IsMatch(clean);
 
     public static string Clean(string? value)
     {
@@ -57,14 +62,25 @@ public static partial class TextRules
 
     internal static string KindName(Kind kind) => kind switch
     {
-        Kind.Like => "点赞", Kind.Comment => "评论", Kind.Forward => "转发", Kind.Visit => "访问",
-        Kind.Legacy => "旧版重建", Kind.Board => "留言", Kind.Post => "原帖", _ => "其他"
+        Kind.Like => "点赞",
+        Kind.Comment => "评论",
+        Kind.Forward => "转发",
+        Kind.Visit => "访问",
+        Kind.Legacy => "旧版重建",
+        Kind.Board => "留言",
+        Kind.Post => "原帖",
+        _ => "其他"
     };
 
     internal static string Source(string name) => name switch
     {
-        "archive" => "旧存档", "activities" => "互动导出", "messages" => "留言导出",
-        "supplement" => "补录", "posts" => "说说列表", "feed" => "历史互动",
-        "board" => "留言板", _ => "本机"
+        "archive" => "旧存档",
+        "activities" => "互动导出",
+        "messages" => "留言导出",
+        "supplement" => "补录",
+        "posts" => "说说列表",
+        "feed" => "历史互动",
+        "board" => "留言板",
+        _ => "本机"
     };
 }

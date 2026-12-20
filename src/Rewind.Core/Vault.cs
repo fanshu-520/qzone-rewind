@@ -134,9 +134,13 @@ public static class PhotoArchive
             var old = notes.RootElement.Rows("rows").Where(r => r.Value("kind") == "board")
                 .Select(r => new Evidence
                 {
-                    Kind = Kind.Board, Origin = "supplement", Id = r.Value("ref"),
-                    Time = Calendar.Read(r.Value("time"), "", null), Actor = r.Value("author"),
-                    Content = r.Value("content"), Action = "补录 · 待核对"
+                    Kind = Kind.Board,
+                    Origin = "supplement",
+                    Id = r.Value("ref"),
+                    Time = Calendar.Read(r.Value("time"), "", null),
+                    Actor = r.Value("author"),
+                    Content = r.Value("content"),
+                    Action = "补录 · 待核对"
                 }).ToList();
             vault.Store(new Batch(vault.Account, old));
         }
