@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Deterministic>true</Deterministic>
+    <Version>0.1.0</Version>
+    <Authors>fanshu-520</Authors>
+    <Product>Qzone Rewind</Product>
+    <Description>本地整理 QQ 空间的旧照片和说说线索</Description>
+    <DebugType>embedded</DebugType>
+    <UseSharedCompilation>false</UseSharedCompilation>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+</Project>
