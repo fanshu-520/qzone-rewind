@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <EmbeddedResource Include="Web/*" LogicalName="Rewind.Web.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Web/*.html;Web/*.css;Web/*.js" LogicalName="Rewind.Web.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../../LICENSE" LogicalName="Rewind.Web.LICENSE" />
   </ItemGroup>
 </Project>

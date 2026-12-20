@@ -1,11 +1,12 @@
 # 空间拾光 · Qzone Rewind
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-176454.svg)](LICENSE)
-
 [![Windows](https://github.com/fanshu-520/qzone-rewind/actions/workflows/windows.yml/badge.svg)](https://github.com/fanshu-520/qzone-rewind/actions/workflows/windows.yml)
 [![下载](https://img.shields.io/github/v/release/fanshu-520/qzone-rewind?label=Windows%20x64&color=176454)](https://github.com/fanshu-520/qzone-rewind/releases/latest)
 
 曾经删掉的说说，有时还能从别人当年的点赞、评论和转发里读到一小段。空间拾光把这些摘录与照片放回时间线上，保留每一条来源，让你自己确认哪些是你写的。
+
+项目需求由 [@fanshu-520](https://github.com/fanshu-520) 提出，代码由 OpenAI Codex 编写。AI 开发署名为 **OpenAI Codex Astra6.3**。
 
 **[下载 Windows 便携版](https://github.com/fanshu-520/qzone-rewind/releases/latest)** · [使用指南](docs/使用指南.md) · [重建规则](docs/重建规则.md) · [隐私与安全](SECURITY.md)
 
@@ -55,7 +56,7 @@ dotnet build Rewind.sln --no-restore
 dotnet run --project src/Rewind.Desktop --no-build
 ```
 
-[开发、测试与打包](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [第三方组件](THIRD_PARTY.md)
+[开发、测试与打包](CONTRIBUTING.md) · [AI 维护规则](AGENTS.md) · [版本记录](CHANGELOG.md) · [第三方组件](THIRD_PARTY.md)
 
 ## 开源协议
 
