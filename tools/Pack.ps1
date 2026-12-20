@@ -39,7 +39,7 @@ try {
     $exe = Join-Path $bundle 'QzoneRewind.exe'
     Copy-Item -LiteralPath (Join-Path $build 'QzoneRewind.exe') -Destination $exe
     Copy-Item -LiteralPath 'docs/使用指南.md' -Destination (Join-Path $bundle '使用指南.txt')
-    Copy-Item -LiteralPath 'COPYRIGHT' -Destination (Join-Path $bundle 'COPYRIGHT.txt')
+    Copy-Item -LiteralPath 'LICENSE' -Destination (Join-Path $bundle 'LICENSE.txt')
 
     $assets = Get-Content -Raw -LiteralPath 'src/Rewind.Desktop/obj/project.assets.json' | ConvertFrom-Json -AsHashtable
     $packages = $assets.project.restore.packagesPath

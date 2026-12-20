@@ -237,6 +237,16 @@ Test("Damaged batches fail integrity verification", () => Temp(dir =>
     File.AppendAllText(Directory.GetFiles(Path.Combine(v.Root, "inputs")).Single(), " ");
     Reject(() => v.Read());
 }));
+Test("Embedded reader includes the project license and responsible use notice", () =>
+{
+    var html = Reader.Html(Build(Like("demo")));
+    Equal(true, html.Contains("MIT License"));
+    Equal(true, html.Contains("Personal archive content and photos are excluded."));
+    Equal(true, html.Contains("Copyright (c) 2026 fanshu-520"));
+    Equal(true, html.Contains("Permission is hereby granted"));
+    Equal(true, html.Contains("严禁将本工具用于任何非法用途"));
+    Equal(true, Reader.Html(null).Contains("Qzone Rewind · " + Reader.Version + " · MIT License"));
+});
 Test("Export escapes active markup and removes download URLs", () => Temp(dir =>
 {
     var v = new Vault(dir, Account);

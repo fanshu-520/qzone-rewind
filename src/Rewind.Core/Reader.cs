@@ -6,6 +6,8 @@ namespace Rewind.Core;
 
 public static class Reader
 {
+    public static string Version => typeof(Reader).Assembly.GetName().Version!.ToString(3);
+
     public static string Resource(string name)
     {
         using var stream = typeof(Reader).Assembly.GetManifestResourceStream("Rewind.Web." + name)
@@ -20,12 +22,13 @@ public static class Reader
     public static string Html(Book? book)
     {
         bool desktop = book is null;
-        string js = Resource("reader.js") + (desktop ? "\n" + Resource("studio.js") : "");
+        string js = Resource("reader.js") + (desktop ? "\n" + Resource("studio.js").Replace("__APP_VERSION__", Version) : "");
         string css = Resource("style.css");
         string images = desktop ? "'self'" : "'self' file:";
         string policy = $"default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; " +
             $"connect-src 'none'; img-src {images}; style-src {Hash(css)}; script-src {Hash(js)};";
         return Resource("index.html").Replace("{{POLICY}}", policy)
+            .Replace("{{LICENSE}}", Resource("LICENSE"))
             .Replace("{{STYLE}}", css).Replace("{{SCRIPT}}", js)
             .Replace("{{BOOK}}", JsonSerializer.Serialize(book, Wire.Json));
     }

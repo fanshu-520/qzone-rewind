@@ -1,11 +1,17 @@
 # 空间拾光 · Qzone Rewind
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-176454.svg)](LICENSE)
+
 [![Windows](https://github.com/fanshu-520/qzone-rewind/actions/workflows/windows.yml/badge.svg)](https://github.com/fanshu-520/qzone-rewind/actions/workflows/windows.yml)
 [![下载](https://img.shields.io/github/v/release/fanshu-520/qzone-rewind?label=Windows%20x64&color=176454)](https://github.com/fanshu-520/qzone-rewind/releases/latest)
 
 曾经删掉的说说，有时还能从别人当年的点赞、评论和转发里读到一小段。空间拾光把这些摘录与照片放回时间线上，保留每一条来源，让你自己确认哪些是你写的。
 
 **[下载 Windows 便携版](https://github.com/fanshu-520/qzone-rewind/releases/latest)** · [使用指南](docs/使用指南.md) · [重建规则](docs/重建规则.md) · [隐私与安全](SECURITY.md)
+
+> **免责声明**
+>
+> 本项目仅供研究与学习交流。请遵守法律法规，仅处理本人或已获明确授权的资料。严禁将本工具用于任何非法用途。使用本工具产生的一切后果，包括因非法使用产生的全部法律责任，均由使用者自行承担。
 
 ![空间拾光首页](docs/images/home.png)
 
@@ -51,4 +57,10 @@ dotnet run --project src/Rewind.Desktop --no-build
 
 [开发、测试与打包](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [第三方组件](THIRD_PARTY.md)
 
-本项目由 fanshu-520 独立开发，与腾讯无隶属关系。QQ、QQ 空间等名称归相应权利方所有。代码公开供查阅，授权范围见 [COPYRIGHT](COPYRIGHT)。
+## 开源协议
+
+空间拾光采用 [MIT License](LICENSE)。分发本项目或其实质部分时，请保留版权声明和许可文本。
+
+Copyright © 2026 fanshu-520。第三方组件遵循各自的许可。开源许可适用于项目本身，用户的私人档案与照片不随项目发布。
+
+本项目与腾讯无隶属关系。QQ、QQ 空间等名称归相应权利方所有。

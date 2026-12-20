@@ -5,7 +5,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <Deterministic>true</Deterministic>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
+    <Copyright>Copyright (c) 2026 fanshu-520</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/fanshu-520/qzone-rewind</RepositoryUrl>
     <Authors>fanshu-520</Authors>
     <Product>Qzone Rewind</Product>
     <Description>本地整理 QQ 空间的旧照片和说说线索</Description>

@@ -99,7 +99,8 @@ function setup() {
     .join("");
   dialog(
     panelTitle("抓取我的空间", `已登录 ${app.account}。每页单独保存，随时可以暂停。`) +
-      `<div class="tasks">${checklist}</div>
+      `<p class="why"><strong>免责声明</strong>　${escapeText(disclaimer)}</p>
+    <div class="tasks">${checklist}</div>
     <label class="task"><input id="get-pictures" type="checkbox" checked><strong>缓存照片</strong><span>仅请求腾讯图床，保留本地副本</span></label>
     ${aliasesInput()}
     <details ${date || resumable || done ? "open" : ""}><summary>进度和时间范围</summary>
@@ -135,7 +136,7 @@ function settings() {
     )
     .join("");
   dialog(
-    panelTitle("账号与设置", "Qzone Rewind · 0.1.0") +
+    panelTitle("账号与设置", "Qzone Rewind · __APP_VERSION__ · MIT License") +
       `<div class="prose">
       <h3>${app.online ? "已登录 " + escapeText(app.account) : "登录状态"}</h3>
       <p>由独立的 WebView2 配置保存登录状态。清除登录不会删除已保存的本机档案。</p>

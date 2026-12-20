@@ -11,7 +11,7 @@
         "type": "Project",
         "dependencies": {
           "Microsoft.Web.WebView2": "[1.0.3537.50, )",
-          "Rewind.Core": "[0.1.0, )"
+          "Rewind.Core": "[0.1.1, )"
         }
       },
       "rewind.core": {

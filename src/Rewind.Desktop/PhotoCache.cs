@@ -75,7 +75,7 @@ internal sealed class PhotoCache(Vault vault)
             using var req = new HttpRequestMessage(HttpMethod.Get, uri);
             req.Headers.Referrer = new Uri("https://user.qzone.qq.com/");
             req.Headers.Accept.ParseAdd("image/jpeg,image/png,image/gif,image/webp");
-            req.Headers.UserAgent.ParseAdd("QzoneRewind/0.1");
+            req.Headers.UserAgent.ParseAdd("QzoneRewind/" + Reader.Version);
             using var response = await Http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, timeout.Token);
             if (response.StatusCode is HttpStatusCode.TooManyRequests or HttpStatusCode.Unauthorized)
                 throw new ArchiveException("图片服务限制了本次请求，已暂停并保存进度。");

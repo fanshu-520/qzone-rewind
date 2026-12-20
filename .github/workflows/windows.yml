@@ -76,5 +76,5 @@ jobs:
           sha256sum --check --strict ./*.zip.sha256
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "空间拾光 $GITHUB_REF_NAME" \
-            --notes "Windows x64 便携版。解压整个 ZIP，双击 QzoneRewind.exe。只会重建仍有可读痕迹的内容。使用指南和数据说明请见仓库首页。" \
+            --notes "Windows x64 便携版，采用 MIT 开源协议。解压整个 ZIP，双击 QzoneRewind.exe。本项目仅供研究与学习交流。请遵守法律法规，仅处理本人或已获明确授权的资料。严禁将本工具用于任何非法用途。使用本工具产生的一切后果，包括因非法使用产生的全部法律责任，均由使用者自行承担。" \
             ./*.zip ./*.zip.sha256
