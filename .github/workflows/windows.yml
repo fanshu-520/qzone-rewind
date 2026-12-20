@@ -1,0 +1,80 @@
+name: Windows
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Restore locked dependencies
+        run: |
+          dotnet restore Rewind.sln --locked-mode -p:NuGetAuditMode=all -p:TreatWarningsAsErrors=true
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm ci --ignore-scripts
+      - name: Build and exercise the archive engine
+        run: |
+          dotnet build Rewind.sln -c Release --no-restore -warnaserror
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet run --project tests/Rewind.Tests -c Release --no-build
+      - name: Test simulated login, page parsers and image storage
+        run: dotnet run --project tests/Rewind.WindowsTests -c Release --no-build
+      - name: Exercise the offline reader with synthetic examples
+        run: |
+          dotnet run --project tests/Rewind.Tests -c Release --no-build -- --render artifacts/ui
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:CHROME_PATH = Join-Path $env:ProgramFiles 'Google/Chrome/Application/chrome.exe'
+          npm test
+      - name: Build and launch the portable package
+        run: ./tools/Pack.ps1 -TestLaunch
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: windows-x64
+          path: |
+            artifacts/QzoneRewind-*-win-x64.zip
+            artifacts/QzoneRewind-*-win-x64.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v') && github.event_name == 'push'
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Release the verified bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name windows-x64
+          sha256sum --check --strict ./*.zip.sha256
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "空间拾光 $GITHUB_REF_NAME" \
+            --notes "Windows x64 便携版。解压整个 ZIP，双击 QzoneRewind.exe。只会重建仍有可读痕迹的内容。使用指南和数据说明请见仓库首页。" \
+            ./*.zip ./*.zip.sha256
